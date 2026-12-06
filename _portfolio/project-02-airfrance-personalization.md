@@ -4,25 +4,17 @@ title: "Personalising flight and fare offers with A/B-tested recommenders"
 company: "Air France-KLM"
 role: "Senior Data Scientist, Marketing Operations Research (Commercial Data Officer)"
 period: "Nov 2025 – present"
-context: "Airline group; a team of five or six data scientists working on the booking flow of the website and the app"
-summary: "Two recommender systems on the booking flow: which flights to show first, and which fare to suggest. I work on the metrics and segments, prepare the data, and run the offline and online evaluation of every A/B test before anything ships."
+context: "Freelance mission with the airline group; a small team of data scientists working on the booking journey of the website and the app"
+summary: "Two recommender systems on the booking journey: which flights to show first, and which fare to suggest. I build the uplift and RL-based models behind them, and the experimentation framework that decides, by A/B test, what ships."
 stack: [Python, SQL, BigQuery, scikit-learn, XGBoost, A/B testing]
-tags: [Recommender systems, A/B testing, Uplift modelling, Conversion optimisation, BigQuery]
-outcome_value: "€1M+"
-outcome_label: "incremental revenue per month"
+tags: [Recommender systems, A/B testing, Uplift modelling, Reinforcement learning, Counterfactual evaluation]
+outcome_value: "€ millions"
+outcome_label: "incremental revenue"
 outcome_delta: true
 outcomes:
-  - value: "+0.6%"
-    label: "Conversion rate, relative lift"
-    basis: "One-month A/B tests against control, flight-selection and offer-display recommenders"
-    delta: true
-  - value: "+0.5%"
-    label: "Revenue per visitor, relative lift"
-    basis: "Same experiments; a further test showed a significant upsell effect and is waiting to be deployed"
-    delta: true
-  - value: "€1M+"
-    label: "Incremental revenue per month"
-    basis: "Business impact reported for the shipped experiment winners"
+  - value: "€ millions"
+    label: "Incremental revenue"
+    basis: "Order of magnitude for the experiment winners that shipped, each measured against a control group. The exact effect sizes are confidential."
     delta: true
 scale:
   - value: "~50M"
@@ -31,35 +23,39 @@ scale:
   - value: "2"
     label: "Recommender systems under test"
     basis: "Flight list ranker and branded-fare recommender, each validated by A/B test"
-description: "How Naoufal Acharki supports A/B-tested flight and fare recommenders at Air France-KLM: funnel analysis, metric design and offline/online evaluation, with +0.6% conversion and +0.5% revenue per visitor (relative) on a flow of around 50 million visits a month."
+description: "How Naoufal Acharki works on A/B-tested flight and fare recommenders at Air France-KLM: an automated experimentation framework, funnel and revenue attribution, counterfactual replay, and uplift and RL-based models, on a flow of around 50 million visits a month."
 lead_figure:
   src: /images/case-afkl-booking.jpg
   width: 1087
   height: 806
   alt: "Air France booking page for a Paris to Los Angeles flight: three fares side by side, Light at 464 euros, Standard at 543 euros marked Conseillé, Flex at 655 euros, with the list of what each fare includes."
   caption: "The real booking page, Paris to Los Angeles, September 2026. The small ‘Conseillé’ badge on the Standard fare is where the branded-fare recommender shows up; the order of the flights above it is the flight list ranker’s job."
-opening: "Paris to Los Angeles, a morning search. Under the Economy price, three fares wait: Light at €464, Standard at €543 with a small “Recommended” badge, Flex at €655. Most travellers never notice the badge. It’s a model’s decision, and whether it should be there, and on which fare, is settled by an A/B test that I evaluate."
+opening: "Paris to Los Angeles, a morning search. Under the Economy price, three fares wait: Light at €464, Standard at €543 with a small “Recommended” badge, Flex at €655. Most travellers never notice the badge. It’s a model’s decision, and whether it should be there, and on which fare, is settled by an A/B test."
 ---
 
 ## The challenge
 
-You land on Air France's website to book a flight from Paris to New York. Dozens of options appear: different times, prices and connections. Which flight should come first? Should we recommend the Basic fare, or suggest Flex?
+You land on Air France's website to book a flight from Paris to New York. Dozens of options appear: different times, prices and connections. Which flight should come first? Should we recommend the Light fare, or suggest Flex?
 
 At this scale, several hundred thousand visitors and flight searches a day across the website and the app, around 50 million visits a month, a fraction of a percent on conversion or revenue per visitor is real money. Which is exactly why nothing that touches this page goes live without a controlled experiment.
 
 ## The two recommenders
 
-The **flight list ranker** decides the order of the results. Price matters, but so do your search behaviour, your booking history and your preferences, so the flights you're most likely to book come first.
+The **flight list ranker** decides the order of the results. Price matters, but so does the context of the search, so the flights you're most likely to book come first.
 
-The **branded fare recommender** decides whether to put the Basic Economy fare in front of you or to highlight Flex with free cancellation, depending on how likely you are to value the extras.
+The **branded fare recommender** decides whether to put the Light fare in front of you or to highlight Flex with free cancellation, depending on how likely you are to value the extras.
 
 ## What I actually do
 
-I'm one of five or six data scientists on this, and my part sits mostly before and after the model.
+I work in a small team of data scientists, and my part comes in four pieces.
 
-Before: studying the funnel, the traffic and the segments, so that a test is built around the right metric, with the right guardrails and a sensible traffic split. Then the unglamorous part, preparing and exploring the search, click and booking data the models learn from.
+**The experimentation framework.** I built an automated A/B-testing framework that follows a test from start to finish. Before it starts, power analysis and design: how much traffic, how long, and which effect we can hope to detect. While it runs, daily monitoring and guardrails, so a problem shows up early rather than at the end. Afterwards, the analysis and the report, produced automatically, so every test is read the same way.
 
-After: the evaluation. Offline first, on historical data, to see whether a candidate would even have beaten what's live. Then online, once the A/B test is running: effect sizes, significance, how the different segments reacted, and a recommendation to ship or stop.
+**Funnel and revenue attribution.** "Conversion moved" isn't an answer anyone can act on. I break the result of a test down by funnel stage, by customer segment and by mix effects, to explain what drives conversion and revenue, not just whether it moved.
+
+**Offline and online evaluation.** Before a recommender gets any live traffic, it goes through a counterfactual replay on historical data: what would it have shown, and what would have happened? I built that replay and the offline/online evaluation framework around it, so a candidate is validated before it is deployed.
+
+**The models.** Uplift models and reinforcement-learning recommenders, for fare recommendation and for flight ranking.
 
 ## Propensity is not uplift
 
@@ -74,11 +70,11 @@ The obvious thing to do is to show people what they're most likely to buy and go
 
 ## How an idea gets to production
 
-An idea starts offline, on historical data, to check it would have beaten what's currently live. If it survives, the team sizes the test: how many visitors, how long, what could go wrong. The tests reported here each ran for a month. While they run we watch conversion, revenue per visitor and the segment effects, so problems show up early rather than at the end. Then the results go to the stakeholders and a decision is made, roll out or stop, on the numbers rather than on anyone's instinct.
+An idea starts offline, in the replay, to check it would have beaten what's currently live. If it survives, the test gets sized: how many visitors, how long, what could go wrong. While it runs, the monitoring watches conversion, revenue per visitor and the guardrails every day, so problems show up early rather than at the end. Then the results go to the stakeholders, broken down by funnel stage and segment, and a decision is made, roll out or stop, on the numbers rather than on anyone's instinct.
 
 ## What came out of it
 
-Across the one-month tests, conversion went up by 0.6% and revenue per visitor by 0.5%, both relative to the control group. A further test found a statistically significant upsell effect and is waiting to be deployed. The business impact reported for the shipped winners is over €1M of incremental revenue a month.
+The winners that shipped raised both conversion and revenue per visitor against their control groups, and the incremental revenue reported for them is in the millions of euros. The exact effect sizes belong to Air France-KLM, so I don't publish them. The method I'm happy to walk through on a call.
 
 ## What I took away
 

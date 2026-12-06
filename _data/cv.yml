@@ -3,28 +3,23 @@
 
 experience:
   - company: Air France-KLM
-    company_note: Commercial Data Officer, airline group
+    company_note: Commercial Data Officer, airline group · freelance
     role: Senior Data Scientist, Marketing Operations Research
     start: 2025-11
     end: present
     location: Roissy-en-France, France
     current: true
-    summary: A/B-tested recommender systems on the booking flow, in a team of five or six data scientists. I handle the metrics, the data and the offline and online evaluation.
+    summary: Causal modelling and personalisation on the booking journey, flight list and offers display. I build the A/B-testing framework, the offline and online evaluation, and the uplift and RL-based recommenders.
     highlights:
-      - Offer Display Recommender, which personalises the products each customer sees.
-      - Funnel, traffic and segment analyses to decide which metrics and guardrails each A/B test on the booking flow should use.
-      - Data preparation and exploration for the models, then the offline and online evaluation of every experiment, turned into decisions for the business.
+      - "Experimentation: built an automated A/B-testing framework covering the design before a test (power, design), the daily monitoring and guardrails while it runs, and the analysis afterwards, with automated reporting."
+      - "Funnel and revenue attribution: test results broken down by funnel stage, customer segment and mix effects, to explain what drives conversion and revenue, not just whether it moved."
+      - "Offline and online evaluation: built a counterfactual replay and an offline/online evaluation framework to validate recommenders before deployment."
+      - "Personalisation models: developed uplift and RL-based recommenders for fare recommendation and flight ranking."
     outcomes:
-      - value: "+0.6%"
-        label: conversion rate, relative lift
-        basis: one-month A/B tests against control, flight selection and offer display
-      - value: "+0.5%"
-        label: revenue per visitor, relative lift
-        basis: same experiments; a further upsell test is significant and awaiting deployment
-      - value: "€1M+"
-        label: incremental revenue per month
-        basis: reported impact of the shipped experiment winners
-    stack: [Python, SQL, BigQuery, A/B testing, Recommender systems]
+      - value: "€ millions"
+        label: incremental revenue
+        basis: order of magnitude for the experiment winners that shipped, measured against control; exact effect sizes are confidential
+    stack: [Python, SQL, BigQuery, A/B testing, Uplift modelling, Reinforcement learning, Recommender systems]
 
   - company: Mercor
     company_note: Talent platform for AI labs
