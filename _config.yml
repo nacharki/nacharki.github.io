@@ -22,7 +22,7 @@ author:
   avatar        : "/images/naoufal-acharki.jpg"
   avatar_small  : "/images/naoufal-acharki-320.jpg"
   location      : "Paris, France"
-  employer      : "Air France-KLM"
+  current_client: "Air France-KLM"
   email         : "naoufal.acharki@gmail.com"
   linkedin      : "https://www.linkedin.com/in/naoufal-acharki-4803ba12b/"
   github        : "https://github.com/nacharki"
@@ -31,7 +31,7 @@ author:
   scholar       : "https://scholar.google.com/citations?user=2svE5nwAAAAJ"
   researchgate  : "https://www.researchgate.net/profile/Naoufal-Acharki"
   cv_pdf        : "/files/Naoufal_resume.pdf"
-  availability  : "I take on freelance and consulting work in marketing analytics, experimentation and causal ML, anything from a single A/B test to a full personalisation programme."
+  availability  : "I'm currently on a freelance mission at Air France-KLM, and happy to talk about what comes next: marketing analytics, experimentation and causal ML, anything from a single A/B test to a full personalisation programme."
 
 # Reading files
 include:
