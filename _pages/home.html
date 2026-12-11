@@ -122,11 +122,35 @@ redirect_from:
   </div>
 </section>
 
+<section class="section" id="recommendations" aria-labelledby="recommendations-title">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="section__index">04 — Recommendations</span>
+        <h2 id="recommendations-title">What people I've worked with say.</h2>
+      </div>
+      <a class="section__more arrow-link" href="{{ site.author.linkedin }}" rel="me noopener" target="_blank">In full on LinkedIn {% include icon-arrow.html %}</a>
+    </div>
+    <div class="quote-list">
+      {%- for rec in site.data.recommendations -%}
+      <figure class="quote">
+        <blockquote class="quote__text">“{{ rec.quote }}”</blockquote>
+        <figcaption class="quote__by">
+          <span class="quote__name">{{ rec.name }}</span>
+          <span class="quote__meta">{{ rec.title }}</span>
+          <span class="quote__meta">{{ rec.relation }} · LinkedIn, {{ rec.date | date: "%b %Y" }}</span>
+        </figcaption>
+      </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="container">
     <div class="section__head">
       <div>
-        <span class="section__index">04 — Experience</span>
+        <span class="section__index">05 — Experience</span>
         <h2 id="experience-title">Where I've worked.</h2>
       </div>
       <a class="section__more arrow-link" href="{{ '/cv/' | relative_url }}">Full CV {% include icon-arrow.html %}</a>
@@ -151,7 +175,7 @@ redirect_from:
     <div class="research__col">
       <div class="section__head">
         <div>
-          <span class="section__index">05 — Publications</span>
+          <span class="section__index">06 — Publications</span>
           <h2 id="research-title">Research</h2>
         </div>
         <a class="section__more arrow-link" href="{{ '/publications/' | relative_url }}">All {% include icon-arrow.html %}</a>
@@ -176,7 +200,7 @@ redirect_from:
     <div class="research__col">
       <div class="section__head">
         <div>
-          <span class="section__index">06 — Talks</span>
+          <span class="section__index">07 — Talks</span>
           <h2>Recent talks</h2>
         </div>
         <a class="section__more arrow-link" href="{{ '/talks/' | relative_url }}">All {{ talks | size }} {% include icon-arrow.html %}</a>
@@ -199,7 +223,7 @@ redirect_from:
 <section class="section section--ink cta" aria-labelledby="cta-title">
   <div class="container grid">
     <div class="cta__copy">
-      <span class="section__index">07 — Contact</span>
+      <span class="section__index">08 — Contact</span>
       <h2 id="cta-title">Got a measurement, targeting or personalisation problem?</h2>
       <p class="cta__text">{{ site.author.availability }} I'm in {{ site.author.location }}, happy to work remotely or on site, in English or French. The quickest way to find out whether I can help is a short call: send me an email and we'll set one up.</p>
       <div class="btn-row">

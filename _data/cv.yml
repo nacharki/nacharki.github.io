@@ -32,6 +32,10 @@ experience:
     highlights:
       - Mathematics and statistics problems that state-of-the-art models get wrong and experts can solve, each with a verified solution.
       - Expert review on other evaluation projects, assessing model behaviour and checking scientific content for correctness.
+    outcomes:
+      - value: "Top 5%"
+        label: of Mercor experts in 2026
+        basis: Mercor's year-end letter, December 2026; the platform counts more than 140,000 experts worldwide
     stack: [Probability, Statistical inference, Optimisation, LLM evaluation]
 
   - company: Kemba AI

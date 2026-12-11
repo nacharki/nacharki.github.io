@@ -8,6 +8,13 @@ context: "Contract work alongside my main role, as a domain expert for AI resear
 summary: "Expert evaluation work for AI research labs: writing mathematics and statistics problems that frontier models get wrong and experts can solve, and reviewing model outputs as the domain expert."
 stack: [Probability theory, Statistical inference, Optimisation, Causal reasoning, LLM evaluation]
 tags: [LLM evaluation, Mathematics, Statistics, Expert review]
+outcome_value: "Top 5%"
+outcome_label: "of Mercor experts in 2026"
+outcome_delta: false
+outcomes:
+  - value: "Top 5%"
+    label: "Of Mercor experts in 2026"
+    basis: "Mercor's year-end letter, December 2026. The platform counts more than 140,000 experts worldwide."
 description: "LLM evaluation work by Naoufal Acharki for Mercor and AI research labs: mathematics and statistics problems that frontier models get wrong and experts can solve, and expert review of model outputs."
 opening: "A frontier model answers a probability question in three confident paragraphs. The answer is wrong. My job was to write the questions where that happens, and to check, as the domain expert, that the right answer really is the right answer."
 ---
@@ -24,7 +31,7 @@ The better language models get, the harder it is to tell real reasoning from pat
 
 ## What came out of it
 
-The work fed evaluation frameworks used by leading AI research labs, and helped pin down where state-of-the-art models still fail on reasoning.
+The work fed evaluation frameworks used by leading AI research labs, and helped pin down where state-of-the-art models still fail on reasoning. In December 2026, Mercor's year-end letter placed me in the top 5% of its experts, on a platform that counts more than 140,000 of them worldwide.
 
 ## What I took away
 
